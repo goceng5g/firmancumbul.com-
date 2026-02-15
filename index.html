@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firman Sumbul Ultimate Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#000;color:#fff;overflow-x:hidden;scroll-behavior:smooth;}
+
+video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:-1;}
+
+section{padding:120px 10%;}
+h1,h2{text-align:center;margin-bottom:40px;font-weight:800;}
+
+.hero{text-align:center;padding:150px 10%;}
+.hero h1{font-size:60px;letter-spacing:3px;}
+
+/* CARD MEMBER */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+cursor:pointer;
+transition:0.5s;
+opacity:0;
+transform:translateY(40px);
+}
+.card.show{opacity:1;transform:translateY(0);}
+.card:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 0 40px rgba(255,255,255,0.3);}
+.card img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:15px;filter:grayscale(100%);transition:0.5s;}
+.card:hover img{filter:grayscale(0%);transform:scale(1.1);}
+
+/* ABOUT / TENTANG KAMI */
+.about-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  margin-top:20px;
+}
+.about-card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  transition:0.5s;
+}
+.about-card img{width:100%;border-radius:20px;margin-bottom:15px;}
+.about-card:hover{transform:scale(1.03);box-shadow:0 0 40px rgba(255,255,255,0.3);}
+
+/* GALLERY */
+.gallery{position:relative;overflow:hidden;border-radius:20px;}
+.slides{display:flex;transition:0.6s;}
+.slides img{width:100%;flex-shrink:0;filter:grayscale(100%);transition:0.5s;cursor:pointer;}
+.slides img:hover{filter:grayscale(0%);}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:none;align-items:center;justify-content:center;z-index:1000;}
+.lightbox img{max-width:80%;max-height:80%;border-radius:20px;}
+
+/* MUSIC BUTTON */
+.music-btn{position:fixed;bottom:20px;right:20px;background:#fff;color:#000;padding:10px 20px;border-radius:30px;cursor:pointer;font-weight:bold;z-index:1001;}
+
+/* PROFILE MODAL GLASS */
+.profile-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:1000;}
+.profile-glass{background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:40px;text-align:center;max-width:400px;width:90%;color:#fff;position:relative;}
+.profile-glass img{width:150px;height:150px;border-radius:50%;margin-bottom:15px;}
+.profile-glass a{color:#fff;text-decoration:underline;margin-top:10px;display:inline-block;}
+.close-btn{position:absolute;top:10px;right:20px;font-size:30px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop>
+<source src="video/video.mp4" type="video/mp4"><!-- GANTI BG VIDEO DISINI -->
+</video>
+<div class="overlay"></div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop src="music/video.mp3"></audio><!-- GANTI LAGU BACKGROUND DISINI -->
+<audio id="isanMusic" src="music/isan.mp3"></audio>
+<audio id="mellyMusic" src="music/melly.mp3"></audio>
+<audio id="mitaMusic" src="music/mita.mp3"></audio>
+<audio id="shafaMusic" src="music/shafa.mp3"></audio>
+<audio id="akselMusic" src="music/aksel.mp3"></audio>
+
+<!-- HERO -->
+<section class="hero">
+<h1>FIRMAN SUMBUL</h1>
+<h2>ANTI LABRAK EUYY</h2>
+</section>
+
+<!-- TENTANG KAMI -->
+<section>
+<h2>Tentang Kami</h2>
+<div class="about-grid">
+  <div class="about-card">
+    <img src="img/bersama1.jpeg" alt="Tim Bersama"><!-- GANTI FOTO DISINI -->
+    <h3>Firman Sumbul Squad</h3>
+    <p>Kami terdiri dari 5 orang member: Isan, Melly, Mita, Shafa, Aksel</p>
+  </div>
+  <div class="about-card">
+    <img src="img/bersama4.jpeg" alt="Tim Bersama"><!-- GANTI FOTO DISINI -->
+    <h3>Misi Team</h3>
+    <p>Menyelamatkan ikan yang tenggelam.</p>
+  </div>
+</div>
+</section>
+
+<!-- SQUAD -->
+<section>
+<h2>SQUAD 5G</h2>
+<div class="grid">
+  <div class="card reveal" onclick="openProfile('isan')">
+    <img src="img/isan.jpg"><!-- GANTI FOTO ISAN DISINI -->
+    <h3>ISAN</h3>
+    <p>Hobi menunggu ayam jantan bertelur.</p>
+  </div>
+  <div class="card reveal" onclick="openProfile('melly')">
+    <img src="img/melly.jpg"><!-- GANTI FOTO MELLY DISINI -->
+    <h3>MELLY</h3>
+    <p>Adalah pokoknya.</p>
+  </div>
+  <div class="card reveal" onclick="openProfile('mita')">
+    <img src="img/mita.jpg"><!-- GANTI FOTO MITA DISINI -->
+    <h3>MITA</h3>
+    <p>Menyelamatkan Pulau Borang dari banjir.</p>
+  </div>
+  <div class="card reveal" onclick="openProfile('shafa')">
+    <img src="img/shafa.jpg"><!-- GANTI FOTO SHAFA DISINI -->
+    <h3>SHAFA</h3>
+    <p>Hanya Allah yang tau.</p>
+  </div>
+  <div class="card reveal" onclick="openProfile('aksel')">
+    <img src="img/aksel.jpg"><!-- GANTI FOTO AKSEL DISINI -->
+    <h3>AKSEL</h3>
+    <p>Ngolain anak wong gawenyo.</p>
+  </div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section>
+<h2>Momen Kami</h2>
+<div class="gallery">
+<div class="slides" id="slide">
+  <img src="img/bersama1.jpeg" onclick="openLightbox(this.src)">
+      <img src="img/bersama2.jpeg" onclick="openLightbox(this.src)">
+      <img src="img/bersama3.jpeg" onclick="openLightbox(this.src)">
+      <img src="img/bersama4.jpeg" onclick="openLightbox(this.src)">
+      <img src="img/bersama5.jpeg" onclick="openLightbox(this.src)">
+      </div>
+</div>
+</section>
+
+<!-- PROFILE MODALS -->
+<div id="profile-isan" class="profile-modal">
+  <div class="profile-glass">
+    <span class="close-btn" onclick="closeProfile('isan')">&times;</span>
+    <img src="img/isan.jpg"><!-- GANTI FOTO DISINI -->
+    <h3>ISAN</h3>
+    <p>Hobi menunggu ayam jantan bertelur.</p>
+    <a href="https://instagram.com/iiisannnnnnn" target="_blank">Instagram</a>
+  </div>
+</div>
+<div id="profile-melly" class="profile-modal">
+  <div class="profile-glass">
+    <span class="close-btn" onclick="closeProfile('melly')">&times;</span>
+    <img src="img/melly.jpg"><!-- GANTI FOTO DISINI -->
+    <h3>MELLY</h3>
+    <p>Adalah pokoknya.</p>
+    <a href="https://instagram.com/mmllycyanrhmwyy_" target="_blank">Instagram</a>
+  </div>
+</div>
+<div id="profile-mita" class="profile-modal">
+  <div class="profile-glass">
+    <span class="close-btn" onclick="closeProfile('mita')">&times;</span>
+    <img src="img/mita.jpg"><!-- GANTI FOTO DISINI -->
+    <h3>MITA</h3>
+    <p>Menyelamatkan Pulau Borang dari banjir.</p>
+    <a href="https://instagram.com/vgh._17" target="_blank">Instagram</a>
+  </div>
+</div>
+<div id="profile-shafa" class="profile-modal">
+  <div class="profile-glass">
+    <span class="close-btn" onclick="closeProfile('shafa')">&times;</span>
+    <img src="img/shafa.jpg"><!-- GANTI FOTO DISINI -->
+    <h3>SHAFA</h3>
+    <p>Hanya Allah yang tau.</p>
+    <a href="https://instagram.com/sapaaaslsbila" target="_blank">Instagram</a>
+  </div>
+</div>
+<div id="profile-aksel" class="profile-modal">
+  <div class="profile-glass">
+    <span class="close-btn" onclick="closeProfile('aksel')">&times;</span>
+    <img src="img/aksel.jpg"><!-- GANTI FOTO DISINI -->
+    <h3>AKSEL</h3>
+    <p>Ngolain anak wong gawenyo.</p>
+    <a href="https://instagram.com/idknwxcell" target="_blank">Instagram</a>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightbox-img">
+</div>
+
+<div class="music-btn" onclick="stopAllMusic()">⛔ Stop Music</div>
+
+<footer>
+© 2026 FIRMAN SUMBUL — ULTRA GLASS VERSION 🔥
+</footer>
+
+<script>
+// AUTOPLAY BG MUSIC
+const bgMusic=document.getElementById("bgMusic");
+document.body.addEventListener("click",()=>{ bgMusic.play(); },{once:true});
+
+// MUSIC MAP PROFIL
+const musicMap={
+  'isan':document.getElementById('isanMusic'),
+  'melly':document.getElementById('mellyMusic'),
+  'mita':document.getElementById('mitaMusic'),
+  'shafa':document.getElementById('shafaMusic'),
+  'aksel':document.getElementById('akselMusic')
+};
+
+// FADE IN AUDIO
+function fadeInAudio(audio,duration=1000){
+  audio.volume=0;
+  audio.play();
+  let step=50, increment=step/duration, vol=0;
+  let fade=setInterval(()=>{
+    vol+=increment;
+    if(vol>=1){audio.volume=1;clearInterval(fade);}
+    else audio.volume=vol;
+  },step);
+}
+
+// FADE OUT AUDIO
+function fadeOutAudio(audio,duration=1000){
+  let step=50, decrement=step/duration, vol=audio.volume;
+  let fade=setInterval(()=>{
+    vol-=decrement;
+    if(vol<=0){audio.volume=0;audio.pause();audio.currentTime=0;clearInterval(fade);}
+    else audio.volume=vol;
+  },step);
+}
+
+// OPEN PROFILE
+function openProfile(member){
+  fadeOutAudio(bgMusic,500);
+  Object.values(musicMap).forEach(a=>fadeOutAudio(a,500));
+  fadeInAudio(musicMap[member],1000);
+  document.getElementById('profile-'+member).style.display='flex';
+}
+
+// CLOSE PROFILE
+function closeProfile(member){
+  fadeOutAudio(musicMap[member],1000);
+  document.getElementById('profile-'+member).style.display='none';
+  fadeInAudio(bgMusic,1000);
+}
+
+// STOP ALL MUSIC
+function stopAllMusic(){
+  fadeOutAudio(bgMusic,500);
+  Object.values(musicMap).forEach(a=>fadeOutAudio(a,500));
+}
+
+// SLIDER OTOMATIS
+let index=0;
+const slide=document.getElementById("slide");
+setInterval(()=>{
+  index++;
+  if(index>2) index=0;
+  slide.style.transform="translateX("+(-index*100)+"%)";
+},4000);
+
+// LIGHTBOX
+function openLightbox(src){
+  document.getElementById("lightbox").style.display="flex";
+  document.getElementById("lightbox-img").src=src;
+}
+function closeLightbox(){document.getElementById("lightbox").style.display="none";}
+
+// REVEAL ON SCROLL
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll(".reveal").forEach(el=>{
+    const top=el.getBoundingClientRect().top;
+    if(top<window.innerHeight-100) el.classList.add("show");
+  });
+});
+</script>
+</body>
+</html>
